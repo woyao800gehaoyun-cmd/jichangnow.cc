@@ -60,8 +60,7 @@ if (nav) {
     ['流媒体工具', 'streaming-tools.html', currentFile === 'streaming-tools.html'],
     ['苹果 ID 指南', 'apple-id-guide.html', currentFile === 'apple-id-guide.html'],
     ['免费节点', 'free-nodes.html', currentFile === 'free-nodes.html'],
-    ['关于我们', 'about.html', currentFile === 'about.html'],
-    ['联系我们', 'contact.html', currentFile === 'contact.html']
+    ['关于我们', 'about.html', currentFile === 'about.html']
   ];
   nav.setAttribute('aria-label', '主导航');
   nav.innerHTML = navigation.map(([label, file, active]) => `<a class="${active ? 'active' : ''}" href="${base}${file}">${label}</a>`).join('');
@@ -89,24 +88,3 @@ document.querySelectorAll('details').forEach(item => {
     });
   });
 });
-
-const contactCopy = document.querySelector('[data-contact-copy]');
-if (contactCopy) {
-  contactCopy.addEventListener('click', async () => {
-    const type = document.querySelector('#contactType')?.value || '内容咨询';
-    const name = document.querySelector('#contactName')?.value.trim() || '未填写称呼';
-    const message = document.querySelector('#contactMessage')?.value.trim();
-    const feedback = document.querySelector('#contactFeedback');
-    if (!message) {
-      if (feedback) feedback.textContent = '请先填写具体内容。';
-      return;
-    }
-    const text = `【星链测评站联系信息】\n类型：${type}\n称呼：${name}\n内容：${message}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      if (feedback) feedback.textContent = '联系信息已复制，可粘贴到你准备使用的邮箱或沟通工具。';
-    } catch {
-      if (feedback) feedback.textContent = text;
-    }
-  });
-}
